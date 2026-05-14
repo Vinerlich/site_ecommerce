@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvançaTech - Home</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        // Declara uma função assíncrona (capaz de esperar respostas de rede) para carregar os arquivos HTML externos
+        async function includeHTML() {
+            // Procura e armazena em uma lista todos os elementos HTML que possuem o atributo personalizado '[data-include]'
+            const elements = document.querySelectorAll('[data-include]');
+            
+            // Inicia um laço que passará de um em um por todos os elementos encontrados na lista anterior
+            for (const el of elements) {
+                // Obtém o nome do arquivo indicado no atributo do elemento atual (ex: 'header.html' ou 'footer.html')
+                const file = el.getAttribute('data-include');
+                // Bloco "try" tenta executar comandos que podem apresentar falhas (como indisponibilidade de rede)
+                try {
+                    // Faz uma requisição de rede assíncrona (fetch) para capturar o conteúdo do arquivo externo
+                    const response = await fetch(file);
+                    // Se a resposta de rede retornar um status de sucesso (como o código HTTP 200)
+                    if (response.ok) {
+                        // Converte o arquivo recebido em texto puro e injeta dentro do conteúdo interno (innerHTML) da tag atual
+                        el.innerHTML = await response.text();
+                        
+                        // Verifica de forma estrita se o arquivo que acabou de ser injetado é especificamente o 'header.html'
+                        if (file === 'header.html') {
+                            // Se for o cabeçalho, chama imediatamente a função para configurar o clique do menu hambúrguer
+                            initMenu(); 
+                        }
+                    // Caso o arquivo de rede não seja encontrado ou falhe (como um erro HTTP 404)
+                    } else {
+                        // Substitui o espaço interno do elemento por uma mensagem de texto avisando sobre a falha
+                        el.innerHTML = "Erro ao carregar o componente.";
+                    }
+                // Captura qualquer erro de execução ou falha crítica de rede ocorrida dentro do bloco "try"
+                } catch (error) {
+                    // Registra a mensagem detalhada do erro no console de desenvolvedor do navegador
+                    console.error("Erro na requisição do componente:", error);
+                }
+            }
+        }
+
+        // Declara a função responsável por dar funcionamento lógico ao botão do menu mobile
+        function initMenu() {
+            // Localiza e guarda o botão do menu hambúrguer usando o ID "menuToggle" injetado pelo arquivo header.html
+            const menuToggle = document.getElementById('menuToggle');
+            // Localiza e guarda a lista de links usando o ID "navMenu" também trazido pelo arquivo header.html
+            const navMenu = document.getElementById('navMenu');
+            
+            // Estrutura condicional que valida se ambos os elementos (botão e menu) realmente existem na tela
+            if (menuToggle && navMenu) {
+                // Adiciona um ouvinte para disparar uma ação sempre que o usuário clicar no botão do menu hambúrguer
+                menuToggle.addEventListener('click', () => {
+                    // Adiciona a classe 'active' se ela não existir no menu, ou remove se já existir (efeito liga/desliga)
+                    navMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        // Adiciona um ouvinte no navegador que aguarda toda a estrutura do HTML carregar para só então disparar a função includeHTML
+        window.addEventListener('DOMContentLoaded', includeHTML);
+    </script>
+</head>
+<body>
+
+    <div data-include="header.html"></div>
+
+    <main class="container">
+        <section class="main-content">
+            <div class="text-block font-sans">
+                <h2 class="font-hand">A Era da Inteligência Artificial</h2>
+                A Inteligência Artificial transformou-se no motor invisível da sociedade moderna, redefinindo como vivemos e trabalhamos. 
+                Desde algoritmos de recomendação até diagnósticos médicos complexos, a tecnologia avança de forma exponencial diariamente. 
+                Ela nos permite analisar volumes massivos de dados em segundos, gerando insights antes considerados impossíveis. 
+                Contudo, o verdadeiro poder da IA reside na sua capacidade de atuar como co-piloto da criatividade humana. 
+                À medida que evoluímos, o desafio central passa a ser o desenvolvimento de sistemas éticos, transparentes e acessíveis. 
+                O AvançaTech assume o compromisso de integrar essas inovações, preparando o ecossistema para o futuro digital.
+            </div>
+            <div class="image-block">
+                <img src="./img/rami1.jpg" alt="AI Concept" class="rounded-img">
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="slider-section font-hand">
+            <h2>Slider de Tecnologia</h2>
+            <div class="slider-container">
+                <img id="techSlider" src="./img/rami2.jpg" alt="Tecnologia" class="fade-in">
+            </div>
+
+            <div class="slider-container">
+                <img id="techSlider2" src="./img/rami3.jpg" alt="Tecnologia" class="fade-in">
+            </div>
+
+            <div class="slider-controls">
+                <button id="btnBack" class="btn btn-pause">Voltar</button>
+                <button id="btnPause" class="btn btn-pause">Pausa</button>
+                <button id="btnNext" class="btn">Avançar</button>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer.html"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

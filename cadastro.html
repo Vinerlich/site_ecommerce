@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvançaTech - Fale Conosco</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        async function includeHTML() {
+            const elements = document.querySelectorAll('[data-include]');
+            for (const el of elements) {
+                const file = el.getAttribute('data-include');
+                try {
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        el.innerHTML = await response.text();
+                        if (file === 'header.html') {
+                            initMenu(); 
+                        }
+                    } else {
+                        el.innerHTML = "Erro ao carregar o componente.";
+                    }
+                } catch (error) {
+                    console.error("Erro na requisição do componente:", error);
+                }
+            }
+        }
+
+        function initMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', includeHTML);
+    </script>
+</head>
+<body>
+
+    <div data-include="header.html"></div>
+
+    <main class="container" style="max-width: 700px;">
+        <h2 class="font-hand" style="text-align: center; font-size: 36px; margin-bottom: 30px;">Cadastro AvançaTech</h2>
+        
+        <form id="cadastroForm" class="font-sans" style="background: #ffffff; padding: 30px; border: 2px solid #333333; border-radius: 8px;">
+            
+            <div class="form-group-row">
+                <div class="form-field">
+                    <label style="font-weight: 600;">Nome:</label>
+                    <input type="text" class="input-foco" placeholder="Digite seu nome completo">
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-field">
+                    <label style="font-weight: 600;">Endereço:</label>
+                    <input type="text" class="input-foco" placeholder="Rua, Avenida, Número">
+                </div>
+            </div>
+
+            <div class="form-group-row" style="flex-wrap: wrap;">
+                <div class="form-field" style="flex: 1; min-width: 120px;">
+                    <label style="font-weight: 600;">CEP:</label>
+                    <input type="text" class="input-foco" placeholder="00000-000">
+                </div>
+                <div class="form-field" style="flex: 2; min-width: 180px;">
+                    <label style="font-weight: 600;">Bairro:</label>
+                    <input type="text" class="input-foco" placeholder="Seu bairro">
+                </div>
+                <div class="form-field" style="flex: 2; min-width: 180px;">
+                    <label style="font-weight: 600;">Cidade:</label>
+                    <input type="text" class="input-foco" placeholder="Sua cidade">
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-field">
+                    <label style="font-weight: 600;">Comentário:</label>
+                    <textarea rows="5" class="input-foco" placeholder="Deixe suas observações ou dúvidas aqui..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit font-hand">[ CADASTRAR ]</button>
+        </form>
+    </main>
+
+    <div data-include="footer.html"></div>
+
+    <script>
+        // Adiciona um escutador de eventos para capturar qualquer tecla pressionada dentro do formulário
+        document.getElementById('cadastroForm').addEventListener('keydown', function(event) {
+            // Verifica se a tecla acionada pelo usuário foi especificamente a tecla 'Enter'
+            if (event.key === 'Enter') {
+                // Interrompe o envio imediato e recarregamento padrão que o Enter causa no formulário
+                event.preventDefault(); 
+                
+                // Captura todos os inputs que possuem a classe de foco e transforma em uma Array estruturada
+                const inputs = Array.from(this.querySelectorAll('.input-foco'));
+                // Descobre a posição exata da caixa de texto onde o usuário está digitando no momento
+                const currentIndex = inputs.indexOf(document.activeElement);
+                
+                // Valida se o elemento atual existe e se ele não é o último campo da lista de entradas
+                if (currentIndex >= 0 && currentIndex < inputs.length - 1) {
+                    // Força o navegador a saltar e focar visualmente na próxima caixa de entrada
+                    inputs[currentIndex + 1].focus();
+                }
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

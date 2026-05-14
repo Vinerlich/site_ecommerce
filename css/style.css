@@ -1,0 +1,120 @@
+/* ==========================================================================
+   AJUSTE DO CABEÇALHO (Logo em cima, Menu embaixo alinhado)
+   ========================================================================== */
+.main-header {
+    background-color: #ffffff;        /* Define o fundo do cabeçalho como branco puro */
+    display: flex;                    /* Ativa o modelo Flexbox para organizar o conteúdo */
+    flex-direction: column;           /* Empilha o bloco do logo e o bloco do menu verticalmente */
+    align-items: center;              /* Centraliza os dois blocos horizontalmente na tela */
+    padding: 15px;                    /* Adiciona um preenchimento interno de 15px ao redor do cabeçalho */
+    border-bottom: 2px solid #333333; /* Adiciona uma linha preta sólida na base estilo traço de desenho */
+}
+
+.header-logo {
+    display: flex;                    /* Ativa o Flexbox dentro do container do logotipo */
+    flex-direction: column;           /* Força a imagem a ficar em cima e o texto embaixo */
+    align-items: center;              /* Centraliza a imagem e o texto horizontalmente um com o outro */
+    gap: 5px;                         /* Cria um pequeno espaçamento de 5px entre a imagem e o texto */
+    cursor: pointer;                  /* Muda o ponteiro do mouse para o ícone de clique (mãozinha) */
+}
+
+/* Requisito da Atividade: Filtro Grayscale no Logo */
+.logo-img {
+    max-width: 150px;                 /* Limita a largura máxima da imagem do logo para 150px */
+    height: auto;                     /* Faz a altura se ajustar proporcionalmente de forma automática */
+    filter: grayscale(100%);          /* Remove todas as cores da imagem, deixando-a em preto e branco */
+    transition: filter 0.3s ease;     /* Suaviza a transição do filtro de cor em um tempo de 0.3 segundos */
+}
+
+/* Efeito de passar o mouse no container do logo */
+.header-logo:hover .logo-img {
+    filter: grayscale(0%);            /* Restaura as cores originais da imagem (0% preto e branco) no hover */
+}
+
+/* ==========================================================================
+   PÁGINA DE PRODUTOS (cards.html) - Grid Responsivo
+   ========================================================================== */
+.cards-container {
+    display: grid;                    /* Ativa o modelo CSS Grid para distribuição em malha/grade */
+    /* Cria colunas automáticas: expande se houver espaço ou quebra em nova linha se menor que 280px */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;                        /* Cria um espaçamento de 25px entre as linhas e colunas de cards */
+    padding: 20px 0;                  /* Aplica 20px de espaçamento interno acima e abaixo do bloco */
+}
+
+/* Requisito da Atividade: Efeito Hover nos Cards (Escalonamento e Sombra) */
+.card {
+    background: #ffffff;              /* Define o fundo interno de cada card como branco */
+    border: 2px solid #333333;        /* Aplica uma borda preta sólida de 2px simulando caneta */
+    border-radius: 8px;               /* Arredonda levemente os quatro cantos do card em 8px */
+    padding: 20px;                    /* Adiciona um respiro interno de 20px para afastar o texto da borda */
+    text-align: center;               /* Centraliza todos os textos e imagens dentro do card */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Suaviza a animação de escala e sombra */
+}
+
+/* Ativa as propriedades visuais quando o mouse passa por cima do card */
+.card:hover {
+    transform: scale(1.05);           /* Aumenta o tamanho do card em 5% (efeito de crescimento) */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Aplica uma sombra projetada suave abaixo do card */
+}
+
+.card img {
+    max-width: 100%;                  /* Impede que a imagem do produto ultrapasse os limites do card */
+    height: 120px;                    /* Fixa uma altura padrão de 120px para alinhar todas as ilustrações */
+    object-fit: contain;              /* Redimensiona a imagem para caber na caixa sem cortar ou distorcer */
+    margin-bottom: 15px;              /* Cria uma margem de 15px abaixo da imagem separando-a do título */
+}
+
+/* ==========================================================================
+   PÁGINA DE CADASTRO (cadastro.html) - Estrutura Wireframe
+   ========================================================================== */
+.form-group-row {
+    display: flex;                    /* Coloca os campos da mesma linha um ao lado do outro */
+    gap: 15px;                        /* Aplica um espaçamento de 15px entre os campos vizinhos */
+    margin-bottom: 15px;              /* Separa uma linha inteira da outra com uma margem inferior */
+}
+
+.form-field {
+    flex: 1;                          /* Faz o campo ocupar proporcionalmente o espaço disponível na linha */
+    display: flex;                    /* Ativa o Flexbox interno para organizar a etiqueta e a caixa */
+    flex-direction: column;           /* Organiza a etiqueta (label) em cima e a caixa de texto embaixo */
+    gap: 5px;                         /* Cria um espaçamento sutil de 5px entre o texto e a caixa */
+}
+
+/* Requisito da Atividade: Inputs com estilo de traço manual e transição */
+.form-field input, .form-field textarea {
+    padding: 12px;                    /* Adiciona preenchimento interno para o texto digitado não colar nas bordas */
+    border: 2px solid #333333;        /* Cria uma borda grossa preta simulando o desenho do wireframe */
+    border-radius: 4px;               /* Aplica um leve arredondamento de 4px nos cantos */
+    font-family: 'Inter', sans-serif; /* Define a fonte padrão limpa para os dados digitados */
+    background-color: #ffffff;        /* Garante o fundo branco interno para legibilidade */
+    transition: transform 0.2s ease, border-color 0.2s ease; /* Suaviza o efeito ao clicar */
+}
+
+/* Requisito da Atividade: Efeito de Zoom (Focus) ao selecionar o campo */
+.form-field input:focus, .form-field textarea:focus {
+    outline: none;                    /* Remove aquela borda azul ou preta padrão que o navegador insere */
+    border-color: #1a73e8;            /* Altera a cor do traço de contorno para azul tecnológico */
+    transform: scale(1.02);           /* Aplica um leve efeito de crescimento (zoom de 2%) no campo selecionado */
+}
+
+/* Requisito da Atividade: Botão com efeito de escala e mudança de cor ao clicar */
+.btn-submit {
+    width: 100%;                      /* Força o botão a ocupar toda a largura útil do formulário */
+    background-color: #333333;        /* Define o fundo inicial do botão como cinza escuro/preto */
+    color: #ffffff;                   /* Aplica a cor do texto interno em branco puro */
+    border: 2px solid #333333;        /* Mantém a borda sólida padrão do projeto */
+    padding: 12px;                    /* Espaçamento interno de 12px para criar uma boa área de clique */
+    font-size: 18px;                  /* Define o tamanho do texto do botão */
+    cursor: pointer;                  /* Altera o cursor para a mão de clique ao passar pelo botão */
+    transition: background 0.2s, transform 0.1s; /* Define tempos de transição para cor e clique */
+}
+
+.btn-submit:hover {
+    background-color: #1a73e8;        /* Altera o fundo do botão para azul ao passar o mouse */
+    border-color: #1a73e8;            /* Altera a borda do botão para azul ao passar o mouse */
+}
+
+.btn-submit:active {
+    transform: scale(0.98);           /* Reduz o botão em 2% enquanto estiver clicado (efeito mecânico de afundar) */
+}

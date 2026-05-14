@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvançaTech - História</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        async function includeHTML() {
+            const elements = document.querySelectorAll('[data-include]');
+            for (const el of elements) {
+                const file = el.getAttribute('data-include');
+                try {
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        el.innerHTML = await response.text();
+                        if (file === 'header.html') {
+                            initMenu(); 
+                        }
+                    } else {
+                        el.innerHTML = "Erro ao carregar o componente.";
+                    }
+                } catch (error) {
+                    console.error("Erro na requisição do componente:", error);
+                }
+            }
+        }
+
+        function initMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', includeHTML);
+    </script>
+</head>
+<body>
+
+    <div data-include="header.html"></div>
+
+    <main class="container">
+        <section class="main-content">
+            <div class="text-block font-sans">
+                <h2 class="font-hand">Nossa Trajetória</h2>
+                O AvançaTech nasceu do desejo de conectar pessoas e empresas ao ecossistema da inovação tecnológica. 
+                Fundada com o propósito de democratizar o acesso ao conhecimento sobre Inteligência Artificial, 
+                nossa iniciativa começou como um pequeno grupo de estudos acadêmicos e rapidamente expandiu-se.
+                <br><br>
+                Hoje, atuamos no desenvolvimento de soluções digitais e na formação de novos talentos para o mercado tecnológico. 
+                Acreditamos que o futuro pertence à colaboração entre a intuição humana e o poder analítico das máquinas, 
+                e trabalhamos diariamente para construir essa ponte de forma ética e sustentável.
+            </div>
+            <div class="image-block">
+                <img src="./img/rami1.jpg" alt="Nossa História" class="rounded-img">
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer.html"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

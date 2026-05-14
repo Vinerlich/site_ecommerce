@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvançaTech - Produtos</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Inter:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        async function includeHTML() {
+            // Procura todas as tags âncoras com a propriedade 'data-include'
+            const elements = document.querySelectorAll('[data-include]');
+            for (const el of elements) {
+                const file = el.getAttribute('data-include');
+                try {
+                    // Busca o arquivo externo correspondente
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        // Injeta o código lido dentro da div correspondente
+                        el.innerHTML = await response.text();
+                        // Inicializa os escutadores do menu móvel se o cabeçalho acabou de carregar
+                        if (file === 'header.html') {
+                            initMenu(); 
+                        }
+                    } else {
+                        el.innerHTML = "Erro ao carregar o componente.";
+                    }
+                } catch (error) {
+                    console.error("Erro na requisição do componente:", error);
+                }
+            }
+        }
+
+        // Lógica para funcionamento do menu hambúrguer responsivo
+        function initMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        // Dispara a leitura assim que a árvore estrutural estiver disponível
+        window.addEventListener('DOMContentLoaded', includeHTML);
+    </script>
+</head>
+<body>
+
+    <div data-include="header.html"></div>
+
+    <main class="container">
+        <h2 class="font-hand" style="text-align: center; font-size: 36px; margin-bottom: 30px;">Catálogo de Tecnologias</h2>
+
+        <h3 class="font-hand" style="font-size: 26px; margin-top: 20px; color: #1a73e8;">• Linha Notebooks</h3>
+        <section class="cards-container font-sans">
+            <div class="card">
+                <img src="./img/notebook.png" alt="Notebook">
+                <h3>Notebook Core i5</h3>
+                <p>Alta performance para desenvolvimento e multitarefas diárias.</p>
+            </div>
+            <div class="card">
+                <img src="./img/notebook.png" alt="Notebook">
+                <h3>Notebook Core i7</h3>
+                <p>Máximo poder de processamento para aplicações pesadas.</p>
+            </div>
+            <div class="card">
+                <img src="./img/notebook.png" alt="Notebook">
+                <h3>Notebook UltraThin</h3>
+                <p>Praticidade, leveza e alta duração de bateria para home office.</p>
+            </div>
+        </section>
+
+        <h3 class="font-hand" style="font-size: 26px; margin-top: 40px; color: #1a73e8;">• Servidores Cisco</h3>
+        <section class="cards-container font-sans">
+            <div class="card">
+                <img src="./img/servidor.png" alt="Servidor">
+                <h3>Cisco UCS Blade</h3>
+                <p>Infraestrutura ágil e escalável para o seu banco de dados.</p>
+            </div>
+            <div class="card">
+                <img src="./img/servidor.png" alt="Servidor">
+                <h3>Cisco Rack Server</h3>
+                <p>Robustez e segurança lógica para aplicações corporativas.</p>
+            </div>
+            <div class="card">
+                <img src="./img/servidor.png" alt="Servidor">
+                <h3>Cisco Business Tower</h3>
+                <p>A solução ideal de armazenamento interno para pequenas empresas.</p>
+            </div>
+        </section>
+
+        <h3 class="font-hand" style="font-size: 26px; margin-top: 40px; color: #1a73e8;">• Mouses Gamer</h3>
+        <section class="cards-container font-sans">
+            <div class="card">
+                <img src="./img/mouse.png" alt="Mouse">
+                <h3>Mouse RGB 12000 DPI</h3>
+                <p>Precisão milimétrica e ergonomia para longas sesões de uso.</p>
+            </div>
+            <div class="card">
+                <img src="./img/mouse.png" alt="Mouse">
+                <h3>Mouse Wireless Pro</h3>
+                <p>Conexão sem fio de latência zero para máxima performance.</p>
+            </div>
+            <div class="card">
+                <img src="./img/mouse.png" alt="Mouse">
+                <h3>Mouse Ergonômico Lite</h3>
+                <p>Conforto focado na produtividade do ambiente de trabalho.</p>
+            </div>
+        </section>
+    </main>
+
+    <div data-include="footer.html"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
